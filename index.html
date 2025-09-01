@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hai lin</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      background: #fff0f5;
+    }
+
+    .bg_heart {
+      position: relative;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ff4d6d;
+      font-size: 2em;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      width: 80%;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    /* Form disembunyikan default */
+    #loveForm {
+      display: none;
+      position: fixed;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 2000;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    #loveForm h3 {
+      color: #ff4d6d;
+      margin-bottom: 15px;
+    }
+
+    #loveForm input,
+    #loveForm textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1em;
+    }
+
+    #loveForm button {
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    #loveForm button:hover {
+      background-color: #ff3357;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .message { font-size: 1.5em; padding: 10px; }
+    }
+
+    @media (min-width: 601px) and (max-width: 1024px) {
+      .message { font-size: 2em; padding: 15px; }
+    }
+
+    @media (min-width: 1025px) {
+      .message { font-size: 3em; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg_heart" id="bg">
+    <div class="message" id="message">Klik layar untuk mulai 💖</div>
+  </div>
+
+  <!-- Form muncul di akhir -->
+  <form id="loveForm" action="https://formspree.io/f/xblakrkq" method="POST">
+    <h3>Tulis jawabanmu 💌</h3>
+    <input type="text" name="nama" placeholder="Nama kamu" required>
+    <textarea name="pesan" placeholder="Tulis jawabanmu disini..." required></textarea>
+    <button type="submit">Kirim</button>
+  </form>
+
+  <script>
+    const messages = [
+    "Tap di kanan buat lanjut, dikiri buat balik",
+    "hey kamu ❤️",
+    "aku mau ngomong sesuatu nih",
+    "ngga ada siapa siapa disana kan?",
+    "jadi aku brokoli nih?",
+    "katanya satu-satunya sayur yang kamu suka",
+    "berarti kamu suka aku?",
+    "wakakak",
+    "geer bener jir",
+    "kalo iya alhamudlillah sih",
+    "kalo gitu biar adil",
+    "kamu kaya chana",
+    "satu-satunya ikan yang aku suka",
+    "wakakak",
+    "yaudah deh",
+    "ntar di akhir ada form",
+    "tulis apa aja deh",
+    "jawab yang tadi ya",
+    "baaaiii",
+    "love you (dari berry loh ya)"
+    ];
+
+    let currentMessage = -1;
+    const messageEl = document.getElementById("message");
+    const formEl = document.getElementById("loveForm");
+    const bg = document.getElementById("bg");
+
+    function showMessage(index) {
+      if (index >= 0 && index < messages.length) {
+        messageEl.textContent = messages[index];
+        messageEl.style.display = "block";
+        formEl.style.display = "none";
+      } else if (index >= messages.length) {
+        messageEl.style.display = "none";
+        formEl.style.display = "block"; // munculkan form terakhir
+      }
+    }
+
+    bg.addEventListener("click", function(event) {
+      const clickX = event.clientX;
+      const screenWidth = window.innerWidth;
+
+      if (clickX > screenWidth / 2) {
+        // klik kanan -> lanjut
+        currentMessage++;
+      } else {
+        // klik kiri -> kembali
+        currentMessage--;
+      }
+
+      if (currentMessage < 0) currentMessage = 0;
+      showMessage(currentMessage);
+    });
+
+    // mulai pesan pertama
+    showMessage(currentMessage);
+  </script>
+</body>
+</html>
